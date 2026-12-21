@@ -10,12 +10,13 @@ vim.pack.add({
 
 -- 2. status line
 vim.pack.add({
-  { src = "https://github.com/nvim-tree/nvim-web-devicons" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
 })
 
 require("lualine").setup({
   options = {
+    -- nothing here needs a Nerd Font: no icons anywhere in this config
+    icons_enabled = false,
     theme = "tokyonight",
     component_separators = { left = "│", right = "│" },
     section_separators = { left = "", right = "" },
@@ -37,6 +38,7 @@ vim.pack.add({
 local fzf_actions = require("fzf-lua.actions")
 require("fzf-lua").setup({
   winopts = { backdrop = 85 },
+  defaults = { file_icons = false },
   keymap = {
     builtin = {
       ["<C-f>"] = "preview-page-down",
@@ -91,11 +93,9 @@ require("blink.cmp").setup({
     ["<C-h>"] = { "snippet_backward", "fallback" },
   },
 
-  appearance = {
-    nerd_font_variant = "normal",
-  },
-
   completion = {
+    -- the kind of an item as a word, not as an icon
+    menu = { draw = { columns = { { "label", "label_description", gap = 1 }, { "kind" } } } },
     documentation = {
       auto_show = true,
       auto_show_delay_ms = 200,

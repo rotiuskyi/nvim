@@ -9,7 +9,7 @@ vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 vim.opt.colorcolumn = "80"
-vim.opt.listchars = "tab: ,multispace:|   ,eol:󰌑"
+vim.opt.listchars = "tab:→ ,multispace:|   ,eol:↵"
 vim.opt.winborder = "rounded"
 vim.opt.clipboard = "unnamedplus"
 
