@@ -1,14 +1,12 @@
 -- Plugins are managed by vim.pack, Neovim's own package manager. There is no
--- bootstrap step and no lock file: vim.pack.add clones what is missing on
--- startup, and `:lua vim.pack.update()` opens a confirmation buffer with the
--- changelog before pulling anything.
+-- bootstrap step: vim.pack.add clones what is missing on startup, at the
+-- revisions in nvim-pack-lock.json, and `:lua vim.pack.update()` opens a
+-- confirmation buffer with the changelog before pulling anything.
 
 -- 1. colours
 vim.pack.add({
   { src = "https://github.com/folke/tokyonight.nvim" },
 })
-
-require("tokyonight").setup({})
 
 -- 2. status line
 vim.pack.add({
@@ -22,14 +20,6 @@ require("lualine").setup({
     component_separators = { left = "│", right = "│" },
     section_separators = { left = "", right = "" },
   },
-  sections = {
-    lualine_a = { "mode" },
-    lualine_b = { "branch", "diff", "diagnostics" },
-    lualine_c = { "filename" },
-    lualine_x = { "encoding", "fileformat", "filetype" },
-    lualine_y = { "progress" },
-    lualine_z = { "location" },
-  },
 })
 
 -- 3. language server installer
@@ -37,13 +27,7 @@ vim.pack.add({
   { src = "https://github.com/mason-org/mason.nvim" },
 })
 
-require("mason").setup({
-  registries = {
-    "github:mason-org/mason-registry",
-    -- carries roslyn, the C# server roslyn.nvim drives
-    "github:Crashdummyy/mason-registry",
-  },
-})
+require("mason").setup()
 
 -- 4. pickers
 vim.pack.add({
@@ -132,7 +116,6 @@ vim.pack.add({
 })
 
 local treesitter = require("nvim-treesitter")
-treesitter.setup({})
 
 local parsers = { "rust", "toml", "ron", "lua", "vim", "vimdoc", "c_sharp", "c3", "xml", "markdown", "markdown_inline" }
 local installed = treesitter.get_installed()
@@ -158,33 +141,8 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Enable treesitter highlighting when a parser is available",
 })
 
--- 7. C#
+-- 7. Cargo.toml
 vim.pack.add({
-  { src = "https://github.com/seblyng/roslyn.nvim" },
-})
-
-require("roslyn").setup({
-  filewatching = "auto",
-  broad_search = false,
-  lock_target = false,
-  silent = false,
-})
-
-local roslyn_bin = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin", "roslyn")
-if vim.fn.filereadable(roslyn_bin) == 1 then
-  vim.lsp.config("roslyn", {
-    cmd = {
-      roslyn_bin,
-      "--logLevel=Information",
-      "--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.log.get_filename()),
-      "--stdio",
-    },
-  })
-end
-
--- 8. Cargo.toml
-vim.pack.add({
-  { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/saecki/crates.nvim", version = "stable" },
 })
 
@@ -195,7 +153,7 @@ require("crates").setup({
   lsp = { enabled = true, actions = true, completion = true, hover = true },
 })
 
--- 9. distraction-free editing
+-- 8. distraction-free editing
 vim.pack.add({
   { src = "https://github.com/folke/zen-mode.nvim" },
 })

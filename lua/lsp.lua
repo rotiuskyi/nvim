@@ -7,15 +7,14 @@ inlayhint.setup()
 local hover = require("hover")
 hover.setup()
 
--- Applies to every server, roslyn.nvim's included.
 vim.lsp.config("*", {
   capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
 vim.lsp.enable({ "lua_ls", "rust-analyzer", "c3_lsp" })
 
--- Keymaps hang off LspAttach instead of a per-server on_attach, so a server
--- that configures itself from its own plugin -- roslyn does -- gets them too.
+-- Keymaps hang off LspAttach instead of a per-server on_attach, so every
+-- server gets them, crates.nvim's in-process one included.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("LspKeymaps", { clear = true }),
   callback = function(args)
