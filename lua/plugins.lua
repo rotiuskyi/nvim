@@ -17,6 +17,7 @@ require("lualine").setup({
   options = {
     -- nothing here needs a Nerd Font: no icons anywhere in this config
     icons_enabled = false,
+    globalstatus = true,
     theme = "tokyonight",
     component_separators = { left = "│", right = "│" },
     section_separators = { left = "", right = "" },
@@ -167,4 +168,20 @@ require("zen-mode").setup({
     gitsigns = { enabled = false },
     tmux = { enabled = false },
   },
+})
+
+-- :q in Zen Mode would only close its window and leave the one underneath, so
+-- it took two. Zen Mode is closed here and the quit asked again.
+vim.api.nvim_create_autocmd("QuitPre", {
+  group = vim.api.nvim_create_augroup("ZenQuit", { clear = true }),
+  callback = function()
+    local zen = require("zen-mode.view")
+    if zen.is_open() and vim.api.nvim_get_current_win() == zen.win then
+      zen.close()
+      vim.schedule(function()
+        vim.cmd("quit")
+      end)
+    end
+  end,
+  desc = "Quit through Zen Mode",
 })
