@@ -3,7 +3,6 @@ local autocmd = vim.api.nvim_create_autocmd
 
 autocmd("TextYankPost", {
   group = augroup("YankHighlight", { clear = true }),
-  pattern = "*",
   callback = function()
     vim.hl.on_yank({ timeout = 170 })
   end,

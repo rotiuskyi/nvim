@@ -1,4 +1,4 @@
--- Odin. Install with `:MasonInstall ols`; mason puts its binaries on PATH.
+-- Odin. Install with `:MasonInstall ols`.
 return {
   cmd = { "ols" },
   filetypes = { "odin" },

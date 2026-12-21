@@ -1,5 +1,6 @@
 -- Per-server settings live in the lsp/ directory, one file per server, which
--- Neovim picks up by name. What every server shares stays here.
+-- Neovim picks up by name. What every server shares stays here. A server is
+-- found on PATH, where mason puts its own first.
 
 local inlayhint = require("inlayhint")
 inlayhint.setup()
@@ -24,11 +25,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     local function map(lhs, rhs, desc)
-      vim.keymap.set("n", lhs, rhs, { buffer = args.buf, remap = false, desc = desc })
+      vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
     end
 
     map("gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
-    map("K", vim.lsp.buf.hover, "Hover Documentation")
     map("<leader>ws", vim.lsp.buf.workspace_symbol, "[W]orkspace [S]ymbol")
     map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
     map("<leader>rr", vim.lsp.buf.references, "[R]eferences")
@@ -41,9 +41,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end, "[T]oggle hover on cursor hold")
 
     if client:supports_method("textDocument/inlayHint") then
-      -- Neovim's own renderer only knows whole buffers. Hints are drawn for the
-      -- line under the cursor instead; see lua/inlayhint.lua.
-      vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
+      -- Neovim's own renderer only knows whole buffers and stays off. Hints are
+      -- drawn for the line under the cursor instead; see lua/inlayhint.lua.
       map("<leader>th", function()
         inlayhint.toggle(args.buf)
       end, "[T]oggle inlay [H]ints")

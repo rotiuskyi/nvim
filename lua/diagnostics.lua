@@ -260,15 +260,11 @@ vim.diagnostic.config({
     end,
   },
   float = {
-    border = "rounded",
     source = true,
     header = "",
     max_width = 100,
     wrap = true,
   },
-  signs = true,
-  underline = true,
-  update_in_insert = false,
   severity_sort = true,
 })
 

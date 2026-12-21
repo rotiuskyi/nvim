@@ -17,6 +17,7 @@ require("lualine").setup({
   options = {
     -- nothing here needs a Nerd Font: no icons anywhere in this config
     icons_enabled = false,
+    -- one line for every split, and the one Zen Mode leaves in sight
     globalstatus = true,
     theme = "tokyonight",
     component_separators = { left = "│", right = "│" },
@@ -163,11 +164,6 @@ vim.pack.add({
 
 require("zen-mode").setup({
   window = { backdrop = 0.95, width = 120, height = 1 },
-  plugins = {
-    options = { enabled = true, ruler = false, showcmd = false, laststatus = 3 },
-    gitsigns = { enabled = false },
-    tmux = { enabled = false },
-  },
 })
 
 -- :q in Zen Mode would only close its window and leave the one underneath, so

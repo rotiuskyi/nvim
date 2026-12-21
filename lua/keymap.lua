@@ -98,6 +98,10 @@ map("n", "<C-y>", "<Cmd>redo<CR>", { desc = "Redo" })
 -- keeps the undo history in one piece.
 map("i", "<C-z>", "<C-o>u", { desc = "Undo" })
 map("i", "<C-y>", "<C-o><C-r>", { desc = "Redo" })
+-- Neovim's own <C-w>d and <C-w><C-d>, the diagnostic float that <leader>d
+-- opens, would make <C-w> wait for a second key.
+vim.keymap.del("n", "<C-w>d")
+vim.keymap.del("n", "<C-w><C-d>")
 map("n", "<C-w>", "<Cmd>bdelete<CR>", { desc = "Close buffer" })
 
 -- Ctrl+/ reaches Neovim as <C-_> on terminals that predate the kitty protocol,

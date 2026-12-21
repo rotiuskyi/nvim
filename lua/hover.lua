@@ -22,7 +22,6 @@ local CONFIG = {
   silent = true,
   focus = false,
   focusable = true,
-  border = "rounded",
   max_width = 100,
   max_height = 20,
   -- diagnostics for the cursor line are drawn underneath it, so the window
