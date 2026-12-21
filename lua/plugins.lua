@@ -73,6 +73,8 @@ require("blink.cmp").setup({
     preset = "default",
     ["<C-space>"] = {},
     ["<C-p>"] = {},
+    -- the end of the line, see lua/keymap.lua; the menu closes on <Esc>
+    ["<C-e>"] = {},
     -- Enter accepts the highlighted item and Tab walks the list, the way the
     -- previous nvim-cmp setup behaved. Both fall through when the menu is
     -- closed, so Enter still breaks a line and Tab still indents.

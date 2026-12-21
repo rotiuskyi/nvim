@@ -47,8 +47,8 @@ map("n", "<leader>cA", crates.upgrade_all_crates, { silent = true, desc = "[C]ra
 --
 -- Every one of these takes a key that already means something in vim. The
 -- meanings given up are ones with a good replacement: <C-f> and <C-p> lose
--- page-forward and line-up, which <C-d>/<PageDown> and k already do; <C-a>
--- loses increment, <C-z> loses suspend (:suspend still works). <C-w> is the one
+-- page-forward and line-up, which <C-d>/<PageDown> and k already do; <C-z>
+-- loses suspend (:suspend still works). <C-w> is the one
 -- worth remembering -- the window prefix moves to <leader>W, so splits are
 -- <leader>Wv and <leader>Ws.
 
@@ -91,8 +91,7 @@ end, { desc = "Find selection in file" })
 everywhere("<C-S-f>", fzf.live_grep, "Find in project")
 
 map({ "n", "x", "i" }, "<C-s>", "<Cmd>write<CR>", { desc = "Save file" })
-map("n", "<C-a>", "ggVG", { desc = "Select all" })
-map({ "x", "i" }, "<C-a>", "<Esc>ggVG", { desc = "Select all" })
+map("n", "<leader>a", "ggVG", { desc = "Select [A]ll" })
 map("n", "<C-z>", "<Cmd>undo<CR>", { desc = "Undo" })
 map("n", "<C-y>", "<Cmd>redo<CR>", { desc = "Redo" })
 -- <C-o> runs one normal-mode command and comes straight back to insert, which
@@ -109,6 +108,11 @@ for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do
   map("x", lhs, "gc", { remap = true, desc = "Toggle comment" })
   map("i", lhs, "<Cmd>normal gcc<CR>", { desc = "Toggle comment" })
 end
+
+-- The shell's line editing. <C-a> gives up increment and <C-e> scrolling by a
+-- line; the command line already has <C-e>.
+map({ "n", "x", "i", "c" }, "<C-a>", "<Home>", { desc = "Start of line" })
+map({ "n", "x", "i" }, "<C-e>", "<End>", { desc = "End of line" })
 
 map("x", "<Tab>", ">gv", { desc = "Indent" })
 map("x", "<S-Tab>", "<gv", { desc = "Outdent" })
