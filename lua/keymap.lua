@@ -8,8 +8,6 @@ map("n", "<leader>e", "<Cmd>Explore<CR>", { desc = "[E]xplore files" })
 
 map("n", "<leader><leader>", fzf.files, { desc = "Find files" })
 map("n", "<leader>/", fzf.live_grep, { desc = "Grep the project" })
-map("n", "<leader>ff", fzf.files, { desc = "[F]ind [F]iles" })
-map("n", "<leader>fg", fzf.live_grep, { desc = "[F]ind by [G]rep" })
 map("n", "<leader>fb", fzf.buffers, { desc = "[F]ind [B]uffers" })
 map("n", "<leader>fh", fzf.helptags, { desc = "[F]ind [H]elp" })
 

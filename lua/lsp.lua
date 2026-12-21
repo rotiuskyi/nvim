@@ -12,7 +12,7 @@ vim.lsp.config("*", {
   capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
-vim.lsp.enable({ "lua_ls", "rust-analyzer", "c3_lsp", "ols" })
+vim.lsp.enable({ "rust-analyzer", "c3_lsp", "ols" })
 
 -- Keymaps hang off LspAttach instead of a per-server on_attach, so every
 -- server gets them, crates.nvim's in-process one included.
@@ -28,11 +28,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
     end
 
+    -- Neovim's own: K hover, grn rename, gra code action, grr references,
+    -- gri implementation, grt type definition.
     map("gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
     map("<leader>ws", vim.lsp.buf.workspace_symbol, "[W]orkspace [S]ymbol")
-    map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
-    map("<leader>rr", vim.lsp.buf.references, "[R]eferences")
-    map("<leader>rn", vim.lsp.buf.rename, "[R]e[N]ame")
     map("<leader>fo", function()
       vim.lsp.buf.format({ async = true })
     end, "[Fo]rmat buffer")

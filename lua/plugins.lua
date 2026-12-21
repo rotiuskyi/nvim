@@ -85,7 +85,8 @@ require("blink.cmp").setup({
     ["<CR>"] = { "accept", "fallback" },
     ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
     ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-    ["<C-y>"] = { "show", "show_documentation", "hide_documentation" },
+    -- redo, see lua/keymap.lua; the documentation shows by itself
+    ["<C-y>"] = {},
     ["<C-n>"] = { "select_and_accept" },
     ["<C-k>"] = { "select_prev", "fallback" },
     ["<C-j>"] = { "select_next", "fallback" },
