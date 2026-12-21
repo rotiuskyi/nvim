@@ -119,7 +119,7 @@ vim.pack.add({
 
 local treesitter = require("nvim-treesitter")
 
-local parsers = { "rust", "toml", "ron", "lua", "vim", "vimdoc", "c_sharp", "c3", "xml", "markdown", "markdown_inline" }
+local parsers = { "rust", "toml", "ron", "lua", "vim", "vimdoc", "c_sharp", "c3", "odin", "xml", "markdown", "markdown_inline" }
 local installed = treesitter.get_installed()
 local missing = vim.tbl_filter(function(lang)
   return not vim.tbl_contains(installed, lang)

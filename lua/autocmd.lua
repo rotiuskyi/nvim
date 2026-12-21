@@ -34,3 +34,12 @@ autocmd("FileType", {
   end,
   desc = "rustfmt's line length for Rust files",
 })
+
+autocmd("FileType", {
+  group = augroup("OdinFileSettings", { clear = true }),
+  pattern = "odin",
+  callback = function()
+    vim.opt_local.expandtab = false
+  end,
+  desc = "Tabs, as odinfmt writes them",
+})
