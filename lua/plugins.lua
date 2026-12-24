@@ -90,8 +90,8 @@ require("blink.cmp").setup({
     ["<C-n>"] = { "select_and_accept" },
     ["<C-k>"] = { "select_prev", "fallback" },
     ["<C-j>"] = { "select_next", "fallback" },
-    ["<C-b>"] = { "scroll_documentation_down", "fallback" },
-    ["<C-f>"] = { "scroll_documentation_up", "fallback" },
+    ["<C-b>"] = { "scroll_documentation_up", "fallback" },
+    ["<C-f>"] = { "scroll_documentation_down", "fallback" },
     ["<C-l>"] = { "snippet_forward", "fallback" },
     ["<C-h>"] = { "snippet_backward", "fallback" },
   },
@@ -146,7 +146,12 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Enable treesitter highlighting when a parser is available",
 })
 
--- 7. Cargo.toml
+-- 7. C#: roslyn.nvim finds the server on PATH and starts it by itself
+vim.pack.add({
+  { src = "https://github.com/seblyng/roslyn.nvim" },
+})
+
+-- 8. Cargo.toml
 vim.pack.add({
   { src = "https://github.com/saecki/crates.nvim", version = "stable" },
 })
@@ -158,7 +163,7 @@ require("crates").setup({
   lsp = { enabled = true, actions = true, completion = true, hover = true },
 })
 
--- 8. distraction-free editing
+-- 9. distraction-free editing
 vim.pack.add({
   { src = "https://github.com/folke/zen-mode.nvim" },
 })

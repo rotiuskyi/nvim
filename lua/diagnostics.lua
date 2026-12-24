@@ -18,7 +18,7 @@ local VIRTUAL_TEXT_SEVERITY = { min = vim.diagnostic.severity.WARN }
 -- its suggestion as two diagnostics anchored at different columns, and the tree
 -- Neovim draws orders every diagnostic on the line by column, which pulls those
 -- pairs apart and interleaves them with each other. The suggestions are still
--- reachable through the diagnostic float on <leader>e.
+-- reachable through the diagnostic float on <leader>d.
 local VIRTUAL_LINES_SEVERITY = { min = vim.diagnostic.severity.INFO }
 
 -- Below this many columns of free space the inline message is dropped entirely:
@@ -28,10 +28,6 @@ local MIN_VIRTUAL_TEXT_WIDTH = 12
 -- Neovim draws a virtual line as the indent up to the diagnostic's column, then
 -- a branch of a box character, four dashes and a space, then the message.
 local VIRTUAL_LINES_BRANCH = 6
-
--- Wrapping to fewer columns than this gives a ragged stack of fragments rather
--- than something readable, so below it the message is cut to one line instead.
-local MIN_VIRTUAL_LINES_WIDTH = 24
 
 -- rust-analyzer appends the lint a warning came from, e.g.
 -- "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default". It repeats
@@ -132,14 +128,35 @@ local function room_for_virtual_lines(diagnostic)
 
   local info = vim.fn.getwininfo(win)[1]
   local gutter = info and info.textoff or 0
-  local line = vim.api.nvim_buf_get_lines(bufnr, diagnostic.lnum, diagnostic.lnum + 1, false)[1] or ""
-  local indent = vim.fn.strdisplaywidth(line:sub(1, diagnostic.col))
+  -- measured the way Neovim does it: a column on a tab counts the whole tab
+  local indent = math.max(0, vim.fn.virtcol({ diagnostic.lnum + 1, diagnostic.col + 1 }, false, win) - 1)
   local stacked = math.max(1, starting_on(bufnr, diagnostic.lnum, VIRTUAL_LINES_SEVERITY)) - 1
 
-  -- Not floored: the indent is Neovim's to choose, so asking for more columns
-  -- than are left would only put the text back off the right edge. A result of
-  -- zero or less means the branch alone already fills the window.
   return vim.api.nvim_win_get_width(win) - gutter - indent - VIRTUAL_LINES_BRANCH - stacked
+end
+
+-- Neovim indents a virtual line to its diagnostic's column, so a diagnostic
+-- near the right edge has no room left for its message. It is moved left, only
+-- as far as the message needs to fit, before Neovim lays it out.
+local function pulled_left(diagnostic)
+  local width = 0
+  for _, line in ipairs(useful_lines(diagnostic.message)) do
+    width = math.max(width, vim.fn.strdisplaywidth(line))
+  end
+  if room_for_virtual_lines(diagnostic) >= width then
+    return diagnostic
+  end
+
+  local leftmost = vim.tbl_extend("force", diagnostic, { col = 0 })
+  local indent = math.max(0, room_for_virtual_lines(leftmost) - width)
+  local win = vim.fn.bufwinid(diagnostic.bufnr or vim.api.nvim_get_current_buf())
+  local col = math.max(0, vim.fn.virtcol2col(win, diagnostic.lnum + 1, indent + 1) - 1)
+  return vim.tbl_extend("force", diagnostic, { col = math.min(col, diagnostic.col) })
+end
+
+local show_virtual_lines = vim.diagnostic.handlers.virtual_lines.show
+vim.diagnostic.handlers.virtual_lines.show = function(namespace, bufnr, diagnostics, opts)
+  show_virtual_lines(namespace, bufnr, vim.tbl_map(pulled_left, diagnostics), opts)
 end
 
 -- Mirrors what Neovim's virtual_lines handler puts under the cursor line: the
@@ -150,11 +167,6 @@ local function shown_as_virtual_lines(diagnostic)
   local bufnr = diagnostic.bufnr or vim.api.nvim_get_current_buf()
   local lnum = cursor_lnum(bufnr)
   if not lnum then
-    return false
-  end
-  -- A diagnostic with no room left for its message is dropped by the handler
-  -- below, so the inline text has to stand in for it.
-  if room_for_virtual_lines(diagnostic) < 1 then
     return false
   end
   if starting_on(bufnr, lnum, VIRTUAL_LINES_SEVERITY) > 0 then
@@ -235,25 +247,13 @@ vim.diagnostic.config({
     -- Every newline becomes its own virtual line, and Neovim never wraps one:
     -- it sets virt_lines_overflow to "scroll", so a long message is drawn as a
     -- single row running past the right edge. Wrapping it here to the room
-    -- actually left turns that overflow into further rows.
+    -- actually left turns that overflow into further rows. The diagnostic has
+    -- already been through pulled_left(), so a message that still has to wrap
+    -- is one wider than the window.
     format = function(diagnostic)
       local room = room_for_virtual_lines(diagnostic)
-
-      -- Code indented almost to the right edge leaves the branch no room for a
-      -- message. Rather than draw one that runs off screen, drop it here: the
-      -- sign column still flags the line, the inline text takes over, and
-      -- <leader>d has the whole message.
-      if room < 1 then
-        return nil
-      end
-
-      local lines = useful_lines(diagnostic.message)
-      if room < MIN_VIRTUAL_LINES_WIDTH then
-        return truncate(table.concat(lines, " "), room)
-      end
-
       local wrapped = {}
-      for _, line in ipairs(lines) do
+      for _, line in ipairs(useful_lines(diagnostic.message)) do
         vim.list_extend(wrapped, wrap(line, room))
       end
       return table.concat(wrapped, "\n")

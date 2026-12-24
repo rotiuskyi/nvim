@@ -1,6 +1,6 @@
 # Neovim
 
-A small config for Neovim 0.12+: Rust, Odin and C3 with their language
+A small config for Neovim 0.12+: Rust, Odin, C3 and C# with their language
 servers, syntax highlighting for the rest. Plugins come through `vim.pack`,
 and nothing needs a Nerd Font.
 
@@ -13,7 +13,8 @@ rustup component add rust-analyzer
 nvim        # the plugins are cloned on the first start
 ```
 
-Then `:MasonInstall ols c3-lsp`. `:lua vim.pack.update()` updates the plugins.
+Then `:MasonInstall ols c3-lsp roslyn-language-server`; the last one is for C#
+and needs the .NET SDK. `:lua vim.pack.update()` updates the plugins.
 
 ## Keys
 
