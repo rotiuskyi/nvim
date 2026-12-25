@@ -7,14 +7,14 @@ and nothing needs a Nerd Font.
 ## Setup
 
 ```bash
-brew install neovim fzf ripgrep
+brew install neovim fzf ripgrep tree-sitter-cli
 git clone <this repository> ~/.config/nvim
 rustup component add rust-analyzer
-nvim        # the plugins are cloned on the first start
+nvim        # the first start installs the plugins, parsers and language servers
 ```
 
-Then `:MasonInstall ols c3-lsp roslyn-language-server`; the last one is for C#
-and needs the .NET SDK. `:lua vim.pack.update()` updates the plugins.
+The C# server is installed only if the .NET SDK is there. `:Mason` shows the
+servers, `:lua vim.pack.update()` updates the plugins.
 
 ## Keys
 

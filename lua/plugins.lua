@@ -32,6 +32,34 @@ vim.pack.add({
 
 require("mason").setup()
 
+-- the servers install themselves on the first start; rust-analyzer comes with
+-- rustup, and the C# one is a .NET tool, so it waits for the SDK
+local servers = { "ols", "c3-lsp" }
+if vim.fn.executable("dotnet") == 1 then
+  table.insert(servers, "roslyn-language-server")
+end
+
+local registry = require("mason-registry")
+local absent = vim.tbl_filter(function(name)
+  return not registry.is_installed(name)
+end, servers)
+if #absent > 0 then
+  registry.refresh(vim.schedule_wrap(function()
+    for _, name in ipairs(absent) do
+      local found, package = pcall(registry.get_package, name)
+      if found and not package:is_installing() then
+        package:install({}, vim.schedule_wrap(function(ok)
+          if ok then
+            vim.notify(name .. " installed")
+          else
+            vim.notify(name .. " did not install, see :MasonLog", vim.log.levels.WARN)
+          end
+        end))
+      end
+    end
+  end))
+end
+
 -- 4. pickers
 vim.pack.add({
   { src = "https://github.com/ibhagwan/fzf-lua" },
@@ -128,7 +156,11 @@ local missing = vim.tbl_filter(function(lang)
   return not vim.tbl_contains(installed, lang)
 end, parsers)
 if #missing > 0 then
-  treesitter.install(missing)
+  if vim.fn.executable("tree-sitter") == 1 then
+    treesitter.install(missing)
+  else
+    vim.notify("No syntax parsers: `brew install tree-sitter-cli` and restart", vim.log.levels.WARN)
+  end
 end
 
 -- the main branch installs parsers but never starts a highlighter itself
