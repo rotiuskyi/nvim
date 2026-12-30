@@ -33,7 +33,8 @@ vim.pack.add({
 require("mason").setup()
 
 -- the servers install themselves on the first start; rust-analyzer comes with
--- rustup, and the C# one is a .NET tool, so it waits for the SDK
+-- rustup, clangd with the Xcode Command Line Tools, and the C# one is a .NET
+-- tool, so it waits for the SDK
 local servers = { "ols", "c3-lsp" }
 if vim.fn.executable("dotnet") == 1 then
   table.insert(servers, "roslyn-language-server")
@@ -150,7 +151,7 @@ vim.pack.add({
 
 local treesitter = require("nvim-treesitter")
 
-local parsers = { "rust", "toml", "ron", "lua", "vim", "vimdoc", "c_sharp", "c3", "odin", "xml", "markdown", "markdown_inline" }
+local parsers = { "c", "rust", "toml", "ron", "lua", "vim", "vimdoc", "c_sharp", "c3", "odin", "xml", "markdown", "markdown_inline" }
 local installed = treesitter.get_installed()
 local missing = vim.tbl_filter(function(lang)
   return not vim.tbl_contains(installed, lang)

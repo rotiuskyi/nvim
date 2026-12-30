@@ -1,5 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+-- a .h file is C; Neovim takes it for C++ otherwise
+vim.g.c_syntax_for_h = true
 
 vim.opt.guicursor = "i:block"
 vim.opt.number = true

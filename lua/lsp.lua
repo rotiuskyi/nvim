@@ -12,7 +12,7 @@ vim.lsp.config("*", {
   capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
-vim.lsp.enable({ "rust-analyzer", "c3_lsp", "ols" })
+vim.lsp.enable({ "rust-analyzer", "clangd", "c3_lsp", "ols" })
 
 -- Keymaps hang off LspAttach instead of a per-server on_attach, so every
 -- server gets them, crates.nvim's in-process one included.

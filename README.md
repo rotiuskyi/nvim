@@ -1,8 +1,8 @@
 # Neovim
 
-A small config for Neovim 0.12+: Rust, Odin, C3 and C# with their language
-servers, syntax highlighting for the rest. Plugins come through `vim.pack`,
-and nothing needs a Nerd Font.
+A small config for Neovim 0.12+: C, Rust, Odin, C3 and C# with their
+language servers, syntax highlighting for the rest. Plugins come through
+`vim.pack`, and nothing needs a Nerd Font.
 
 ## Setup
 
@@ -12,6 +12,9 @@ git clone <this repository> ~/.config/nvim
 rustup component add rust-analyzer
 nvim        # the first start installs the plugins, parsers and language servers
 ```
+
+`clangd` comes with the Xcode Command Line Tools. A C project with its own
+include paths or flags needs a `compile_commands.json` or `compile_flags.txt`.
 
 The C# server is installed only if the .NET SDK is there. `:Mason` shows the
 servers, `:lua vim.pack.update()` updates the plugins.
